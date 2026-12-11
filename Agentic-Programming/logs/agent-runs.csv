@@ -1,0 +1,11 @@
+run_id,timestamp,agent,task,status,report_path
+fda49700-b1f6-4b3a-9175-4811f7d579ed,2026-12-10T17:16:04.3216400-08:00,developer,implementation: automatic round history,COMPLETED,logs/developer/fda49700-b1f6-4b3a-9175-4811f7d579ed.md
+20ea5ab0-e980-4bae-9402-6ca738b6a30d,2026-12-10T17:20:58.5757746-08:00,evaluator,review: automatic round history,INTERRUPTED,logs/evaluator/20ea5ab0-e980-4bae-9402-6ca738b6a30d.md
+969eb306-c967-4b5e-93a1-782eebffdf5c,2026-12-10T17:34:22.0195272-08:00,evaluator,review: automatic round history retry,COMPLETED,logs/evaluator/969eb306-c967-4b5e-93a1-782eebffdf5c.md
+0a7f5113-130c-47c7-894c-1fd2495a5fa3,2026-12-10T17:36:11.3962683-08:00,tester,testing: automatic round history,COMPLETED,logs/tester/0a7f5113-130c-47c7-894c-1fd2495a5fa3.md
+5fc93853-2914-4f11-92a2-27d169bc259e,2026-12-10T17:52:15.6439892-08:00,developer,implementation: priority 1 and 2 gameplay,COMPLETED,logs/developer/5fc93853-2914-4f11-92a2-27d169bc259e.md
+53e8b7bf-317a-4f51-8ca2-e100279d91c5,2026-12-10T17:57:47.9457507-08:00,evaluator,review: priority 1 and 2 gameplay,COMPLETED,logs/evaluator/53e8b7bf-317a-4f51-8ca2-e100279d91c5.md
+0499e596-cc6c-486a-b743-136f755e9ef2,2026-12-10T17:59:03.6580021-08:00,tester,testing: priority 1 and 2 gameplay,COMPLETED,logs/tester/0499e596-cc6c-486a-b743-136f755e9ef2.md
+2a956630-3e87-404f-9cc6-54c436402e31,2026-12-10T18:07:57.8645484-08:00,developer,correction: GameOver transition crash,COMPLETED,logs/developer/2a956630-3e87-404f-9cc6-54c436402e31.md
+883254ba-6d0f-4ef9-9b72-f4c4e66f073d,2026-12-10T18:12:31.4074310-08:00,evaluator,review: GameOver transition correction,COMPLETED,logs/evaluator/883254ba-6d0f-4ef9-9b72-f4c4e66f073d.md
+603eab40-a66e-4aa9-8ca0-3ea8af7a453f,2026-12-10T18:13:19.9540799-08:00,tester,testing: GameOver correction and gameplay,COMPLETED,logs/tester/603eab40-a66e-4aa9-8ca0-3ea8af7a453f.md

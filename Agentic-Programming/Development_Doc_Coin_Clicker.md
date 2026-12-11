@@ -1,8 +1,7 @@
 # Development Document: Coin Clicker Enhancement
 
 **Course/lab:** Object-Oriented Programming — Programming with AI Coding Agents  
-**Student:** [Your Name]  
-**GitHub lab folder:** [Paste the link to the current lab folder here]  
+**GitHub lab folder:** [Agentic-Programming](https://github.com/gbajwa05/Object-Oriented-Programming/tree/main/Agentic-Programming) (publication pending)  
 **Starting example:** [Official Phaser Coin Clicker example](https://phaser.io/oss/examples/v4.1.0/games/coin%20clicker/view/coin-clicker)  
 **Project type:** Browser-based Phaser mini-game
 
@@ -367,7 +366,7 @@ The application is not considered complete merely because it runs. I will inspec
 | Let the timer expire | Game-over behavior occurs and the timer stops |
 | Pause the game | Falling objects and timer stop while paused |
 | Resume the game | Falling objects and timer continue correctly |
-| Increase the score | Difficulty changes only at documented thresholds |
+| Advance active play time | Difficulty changes only at documented time thresholds |
 | Earn a new high score | High score is updated and displayed |
 | Earn a lower score | Existing high score is preserved |
 | Restart the game | Score, timer, health, difficulty, and active objects reset |
@@ -384,6 +383,41 @@ The project is ready for submission when:
 - The repository contains source code, README instructions, UML diagrams, tests or validation records, and media evidence.
 - The GitHub history shows multiple meaningful commits and document refinements.
 - I can explain how SRP and ISP influenced the final architecture.
+
+### Implemented game and validation evidence
+
+The current game keeps the official Boot, Preloader, MainMenu, ClickerGame, and GameOver scene structure. It adds focused, framework-independent rules in `src/rules/`: `Coin`, `Hazard`, `ScoreManager`, `TimerManager`, `DifficultyManager`, `HealthManager`, and `GameStateManager`. `ObjectFactory` creates Phaser objects, `HUD` displays round data, and `RoundHistory` stores completed scores and the persistent high score. `ClickerGame` coordinates these components. This is the implemented SRP boundary: scoring, time, health, difficulty, and storage rules each live outside the scene. Consumers use small operations such as `collect()`, `takeDamage()`, `tick()`, `updateDifficulty()`, and `record()`, applying ISP without a large common interface.
+
+The round lasts 10 seconds of active play and starts with three lives. Clicking a coin adds one point once. Clicking a red hazard removes one life once. Escape pauses or resumes the timer and physics. The round ends when time expires or lives reach zero; clicking the game-over screen starts a fresh round. Difficulty is deterministic: level 1 lasts from 0 to under 4 seconds, level 2 from 4 to under 7 seconds, and level 3 begins at 7 seconds. Coin spawn intervals are 900, 650, and 450 milliseconds; hazard intervals are 2300, 1700, and 1200 milliseconds; new-object speed multipliers are 1, 1.3, and 1.6. The HUD displays score, time, lives, and level.
+
+Completed rounds are saved in this browser's local storage, up to 20 recent entries. The high score remains even when an older entry falls off the list. A blocked or invalid local store falls back to in-memory play. Missing example textures use simple shape or text fallbacks so the game remains usable.
+
+![Coin Clicker baseline main menu](images/baseline-startup.png)
+
+![Coin Clicker gameplay showing coins, hazards, lives, timer, and level](images/gameplay.png)
+
+![Game-over screen with saved round history](images/game-over.png)
+
+The [agent run ledger](logs/agent-runs.csv) and separate [Developer](logs/developer/), [Evaluator](logs/evaluator/), and [Tester](logs/tester/) reports record actual invocations and their results. `npm.cmd test` runs the rule-level checks, and `npm.cmd run build` checks the production bundle. The latest [Tester report](logs/tester/603eab40-a66e-4aa9-8ca0-3ea8af7a453f.md) records eight passing rule tests, a passing production build, and direct browser evidence for startup, the timed GameOver transition, a fresh replay, and history after reload. Subsequent human browser validation confirmed coin and hazard clicks, Escape pause/resume, zero-health defeat, and high-score persistence. Missing-asset fallback remains untested. The human player previously confirmed completed-round history. The human programmer chose to preserve the working application and proceed with documentation and submission; GitHub publication remains unverified.
+
+| Milestone | Current evidence |
+|---|---|
+| 1. Baseline | Original scene structure, local source/assets, and startup screenshot |
+| 2. Class separation | Rule managers and object models under `src/rules/`; Evaluator report |
+| 3. Gameplay rules | Coin and hazard models, HUD, rule tests, gameplay screenshot; pointer behavior confirmed by human testing |
+| 4. State handling | Pause/restart code and rule tests; browser evidence for timeout, replay reset, and saved history; Escape and zero-health browser checks passed in an external browser |
+| 5. OOP review | SRP/ISP explanation above, UML diagram, and Evaluator report |
+| 6. Final package | README, development document, test reports, and screenshots are present; human gameplay validation completed with one untested edge case; GitHub publication remains pending verification |
+
+### Final human validation — December 10, 2026
+
+The human programmer manually tested the enhanced local game in an external browser. Seven checks passed, none failed in the external browser, and one optional edge case was not tested. Pause/resume did not work in the VS Code preview but passed in the external browser. Missing-asset fallback was not deliberately tested to avoid disrupting the working application. See the [human validation report](logs/human-validation.md) for details.
+
+![Enhanced gameplay during human validation](images/human-gameplay.png)
+
+![Browser console during human validation](images/console-validation.png)
+
+GitHub publication and commit history remain to be confirmed.
 
 ## 6. MCP and OOP relationship
 
